@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "apps/web/dist"
+  functions = "apps/api/dist/functions"
+
+[dev]
+  command = "npm run build:web -- --watch"
+  publish = "apps/web/dist"
+  functions = "apps/api/dist/functions"
+  port = 8888
+  targetPort = 5173
+  autoLaunch = false
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Scheduled function: daily reminders at 12:00 Bucharest (10:00 UTC winter / 09:00 UTC summer)
+# Adjust cron for your needs. This covers EET (UTC+2).
+[functions."reminders"]
+  schedule = "0 10 * * *"

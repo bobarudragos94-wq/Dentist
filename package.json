@@ -1,0 +1,27 @@
+{
+  "name": "dentist-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "build:shared": "npm run -w packages/shared build",
+    "build:api": "npm run -w apps/api build",
+    "build:web": "npm run -w apps/web build",
+    "test": "npm run test:api && npm run test:shared",
+    "test:api": "npm run -w apps/api test",
+    "test:shared": "npm run -w packages/shared test",
+    "migrate": "npm run -w apps/api migrate",
+    "migrate:down": "npm run -w apps/api migrate:down",
+    "seed": "npm run -w apps/api seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@dentist/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "migrate": "node dist/lib/migrate.js",
+    "migrate:down": "node dist/lib/migrate-down.js",
+    "seed": "node dist/lib/seed.js"
+  },
+  "dependencies": {
+    "@dentist/shared": "*",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "web-push": "^3.6.7",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/pg": "^8.11.6",
+    "@types/web-push": "^3.6.3",
+    "@types/uuid": "^9.0.8",
+    "@netlify/functions": "^2.6.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
